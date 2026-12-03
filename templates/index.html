@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도시 날씨 검색</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>도시 날씨 검색</h1>
+
+    <form method="get" action="{{ url_for('index') }}" class="search">
+      <input type="text" name="city" value="{{ city or '' }}"
+             placeholder="예: Seoul, 서울, London" aria-label="도시 이름" autofocus>
+      <button type="submit">검색</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if current %}
+      <section class="card">
+        <h2>{{ place.name }}{% if place.country %}, {{ place.country }}{% endif %}</h2>
+        <div class="summary">
+          <span class="emoji">{{ emoji }}</span>
+          <span class="desc">{{ description }}</span>
+        </div>
+        <p class="temp">{{ current.temperature_2m }}{{ units.temperature_2m }}</p>
+        <dl>
+          <dt>체감 온도</dt>
+          <dd>{{ current.apparent_temperature }}{{ units.apparent_temperature }}</dd>
+          <dt>습도</dt>
+          <dd>{{ current.relative_humidity_2m }}{{ units.relative_humidity_2m }}</dd>
+          <dt>풍속</dt>
+          <dd>{{ current.wind_speed_10m }} {{ units.wind_speed_10m }}</dd>
+          <dt>관측 시각</dt>
+          <dd>{{ current.time | replace('T', ' ') }} (현지 시간)</dd>
+        </dl>
+      </section>
+    {% endif %}
+
+    <footer>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)
+    </footer>
+  </main>
+</body>
+</html>
